@@ -20,6 +20,8 @@ export function translateNavLabel(t: T, label: string): string {
   switch (label) {
     case "Today":
       return t("Today");
+    case "Job board":
+      return t("Job board");
     case "Explore":
       return t("Explore");
     case "Scheduled scans":

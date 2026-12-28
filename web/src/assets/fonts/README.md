@@ -5,8 +5,9 @@ network requests to Google Fonts.
 
 - Inter variable normal: `@fontsource-variable/inter@5.2.8`
 - Instrument Serif 400 normal and italic: `@fontsource/instrument-serif@5.2.8`
+- DM Sans variable normal: the core's own `fonts/dm-sans-latin.woff2`, copied
 
-Both packages publish the Google Fonts binaries under the SIL Open Font
+The two packages publish the Google Fonts binaries under the SIL Open Font
 License 1.1. Each family directory includes the corresponding `OFL.txt` from
 that package. Source packages:
 

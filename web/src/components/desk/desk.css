@@ -1,0 +1,100 @@
+/* The apply desk has its own look, separate from the career-ops pages: a pine
+   desk mat that holds the CV, white paper, and a highlighter for the skills a
+   posting and the CV share. Everything is scoped to .desk. */
+.desk {
+  --ground: #eff3ee;
+  --paper: #ffffff;
+  --ink: #14201a;
+  --soft: #4d5c53;
+  --line: #d9e1d8;
+  --pick: #dde8dd;
+  --mat: #123a2c;
+  --mat-up: #1f4d3b;
+  --mat-ink: #f1f7f2;
+  --mat-soft: #b3ccbd;
+  --go: #123a2c;
+  --go-ink: #ffffff;
+  --go-hover: #1d5441;
+  --mark: #ffe34d;
+  --bad: #a8261c;
+  --warn: #7a4b00;
+  --press: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+@media screen {
+  .dark .desk {
+    --ground: #0d1411;
+    --paper: #131c18;
+    --ink: #edf4ef;
+    --soft: #a5b5ab;
+    --line: #25322b;
+    --pick: #20302a;
+    --mat: #0f2d22;
+    --mat-up: #1b4434;
+    --go: #d5f0df;
+    --go-ink: #0d1411;
+    --go-hover: #ffffff;
+    --bad: #ff9d93;
+    --warn: #f0c274;
+  }
+}
+.desk :is(a, button, input, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.desk .on-mat :is(a, button):focus-visible {
+  outline-color: var(--mat-ink);
+}
+.desk mark {
+  background: var(--mark);
+  color: #14201a;
+  border-radius: 2px;
+  padding: 0 0.15em;
+  margin: 0 -0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.desk .lacking {
+  text-decoration: underline wavy var(--bad) 1px;
+  text-underline-offset: 0.2em;
+}
+.desk .press {
+  transition: transform 140ms var(--press), background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.desk .press:active {
+  transform: scale(0.98);
+}
+.desk-sheet {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 18px 40px -12px rgb(0 0 0 / 0.45);
+  transition: opacity 220ms ease, transform 260ms var(--press);
+}
+@starting-style {
+  .desk-sheet {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.desk-notice {
+  transition: opacity 200ms ease, transform 260ms var(--press);
+}
+@starting-style {
+  .desk-notice {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+.desk dialog::backdrop {
+  background: rgb(8 20 15 / 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk .press:active {
+    transform: none;
+  }
+  .desk-sheet,
+  .desk-notice {
+    transition: opacity 200ms ease;
+  }
+}

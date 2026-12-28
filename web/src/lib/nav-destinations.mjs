@@ -2,6 +2,7 @@
 // Resolve icons only in the UI so the prompt and dispatcher do not need React.
 const destinations = /** @type {const} */ ([
   { href: "/", label: "Today", icon: "LayoutDashboard" },
+  { href: "/board", label: "Job board", icon: "Target" },
   { href: "/explore", label: "Explore", icon: "Compass", chip: "New" },
   { href: "/scheduled-scans", label: "Scheduled scans", icon: "CalendarClock" },
   { href: "/pipeline", label: "Pipeline", icon: "ListChecks" },

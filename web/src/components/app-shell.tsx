@@ -45,6 +45,8 @@ export function AppShell({ children, followupsEnabled }: { children: React.React
       /* ignore */
     }
   };
+  // The apply desk is a full-screen tool with its own bar and its own way back.
+  const desk = isActivePath("/board", pathname);
   return (
     <JobsProvider>
       <PipelineProvider>
@@ -56,9 +58,9 @@ export function AppShell({ children, followupsEnabled }: { children: React.React
       >
         {t("Skip to content")}
       </a>
-      <MobileNav followupsEnabled={followupsEnabled} />
+      {!desk && <MobileNav followupsEnabled={followupsEnabled} />}
       <div className="flex min-h-screen">
-        <aside className={cn("sticky top-0 hidden print:hidden h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface/30 p-4", !collapsed && "md:flex")}>
+        <aside className={cn("sticky top-0 hidden print:hidden h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface/30 p-4", !collapsed && !desk && "md:flex")}>
           <Link href="/" className="mb-8 flex items-center gap-2.5 px-1">
             <CoMark size={32} />
             <span className={`${instrumentSerif.className} relative -top-px text-2xl font-normal tracking-tight text-landing`}>
@@ -110,7 +112,7 @@ export function AppShell({ children, followupsEnabled }: { children: React.React
             <ThemeToggle showLabel />
           </div>
         </aside>
-        {collapsed && (
+        {collapsed && !desk && (
           <button type="button" onClick={toggleSidebar} aria-label={t("Show sidebar")} title={t("Show sidebar")}
             className="fixed left-3 top-3 z-30 hidden rounded-md border border-border bg-surface p-2 text-muted hover:text-foreground md:block print:hidden">
             <PanelLeftOpen className="size-4" />
@@ -119,8 +121,8 @@ export function AppShell({ children, followupsEnabled }: { children: React.React
         {/* With no sidebar beside it (below md, or hidden), the version pill and Ask float
             over the main column: leave room under the page so its last rows scroll clear
             of them (#9377). Phones already get it from PageFrame's max-sm:pb-24. */}
-        <main id="main-content" tabIndex={-1} className={cn("flex-1 overflow-x-hidden focus:outline-none", collapsed ? "sm:pb-12 md-tall:pb-32" : "sm:max-md:pb-12")}>{children}</main>
-        <div className="print:hidden">
+        <main id="main-content" tabIndex={-1} className={cn("flex-1 overflow-x-hidden focus:outline-none", !desk && (collapsed ? "sm:pb-12 md-tall:pb-32" : "sm:max-md:pb-12"))}>{children}</main>
+        <div className={cn("print:hidden", desk && "hidden")}>
           <AssistantConsole />
           <BackToTop />
           <FirstScoreView />

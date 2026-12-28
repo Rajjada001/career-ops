@@ -33,3 +33,15 @@ export const instrumentSerifItalic = localFont({
   variable: "--font-instrument-serif-italic",
   display: "swap",
 });
+
+// The apply desk (/board) only. The file and its license are the ones the core
+// bundles for CVs in fonts/.
+export const dmSans = localFont({
+  src: [{
+    path: "../assets/fonts/dm-sans/DMSans-Latin-Variable.woff2",
+    weight: "100 1000",
+    style: "normal",
+  }],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
