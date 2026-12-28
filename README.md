@@ -1,3 +1,28 @@
+## Apply desk
+
+This is my fork of [career-ops](https://github.com/career-ops-hq/career-ops), the open-source job search agent created by Santiago Fernández de Valderrama. career-ops finds job postings, scores them and tailors CVs. I added the **Apply desk**, a full-screen page for the next step: applying, and keeping track of what happens after.
+
+![The Apply desk: a list of jobs, the selected job description with matching skills highlighted, and the CV to send](docs/apply-desk.png)
+
+*The person, companies and jobs in this screenshot are made up.*
+
+**What it does**
+
+- **One queue:** every job is sorted by stage, from "Ready to apply" to "Closed".
+- **Job and CV side by side:** see the score, the gaps and the job description next to the CV made for that job. Skills found in both are highlighted, and missing ones are listed.
+- **Faster forms:** one click downloads the right CV and opens the posting. Contact details and work history can be copied line by line.
+- **Replies:** paste an employer's email, and the desk suggests which application it belongs to and what status to set.
+
+**You stay in control.** The desk never submits an application. It records one as sent only after you confirm it, and it leaves work authorization, sponsorship, salary and signature questions to you.
+
+**How it's built:** Next.js, React, TypeScript and Tailwind CSS. The desk uses career-ops's own scripts to update the tracker, so its data stays in the same local files. I set the requirements, directed the design and tested it with real job postings.
+
+**Try it:** set up career-ops using the instructions below. Then, in the `web` folder, run `npm install` and `npm run dev`, and open `http://localhost:3000/board`.
+
+**Where the code is:** [`web/src/components/desk`](web/src/components/desk), [`web/src/app/board`](web/src/app/board) and [`web/src/lib/board.mjs`](web/src/lib/board.mjs)
+
+---
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="career-ops" width="250" height="56"></picture></p>
 
 <p align="center">The open-source AI job search agent.</p>

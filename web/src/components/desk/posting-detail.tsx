@@ -40,7 +40,7 @@ export function PostingDetail({ job, announce, onGone }: { job: Posting; announc
       )}
       <ApplySteps job={job} announce={announce} onGone={onGone} />
       {job.score === null ? (
-        <p className="mt-7 text-[15px]">{t("Not scored yet. Read it below, or ask Claude Code to score it.")}</p>
+        <p className="mt-7 text-[15px]">{t("Not scored yet. Read it below, or ask your AI assistant to score it.")}</p>
       ) : <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)]">
         <div>
           <dt className="text-sm text-(--soft)">{t("Score")}</dt>

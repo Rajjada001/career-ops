@@ -88,7 +88,7 @@ function NoCv({ job }: { job: Job }) {
       <p className="mt-2 max-w-[34ch] text-[15px] leading-relaxed text-[#4d5c53]">
         {job.score !== null && job.score < 4
           ? t("This one scored below 4.0, so a CV is only worth making if you have a reason to go for it.")
-          : t("Claude Code makes these. Copy the request, paste it in the chat, and the CV shows up here.")}
+          : t("Your AI assistant makes these. Copy the request, paste it in the chat, and the CV shows up here.")}
       </p>
       <button
         type="button"
